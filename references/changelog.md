@@ -2,6 +2,12 @@
 
 Append entries in reverse chronological order. Each entry should state the date, evidence or user need that prompted the change, the files updated, and any remaining uncertainty. Preserve previous entries; do not silently rewrite historical findings.
 
+## 2026-12-10 — Surface unindexed repository inspections in the skill snapshot
+
+- Updated `SKILL.md` to disclose two additional local repository snapshots whose selected source files were inspected but whose evidence has not yet been incorporated into the formal repository database or reverse-engineering reports: `Bhavesh-png/ecotrack-ai` at `eb431ae788bc9561e0ab487dbbd3ed4e9bba82c5` and `mohamed-kaif-1/MozhiMatch` at `d62c5fe288be36b4d07c661e103d4cf558144682`.
+- Kept both as unindexed leads: the EcoTrack README does not identify a competition, while MozhiMatch's README says “Private hackathon submission repository” but does not name an event. No participant/rank/submission match was established, so formal REA counts and competition totals remain unchanged.
+- Synchronized the same baseline and changelog update to the existing user-scope skill copy; follow-up work is to establish provenance and record source-backed analysis before counting either project as a researched competition result.
+
 ## 2026-12-10 — Surface current evidence baseline in the existing skill
 
 - Added a dated, bounded research snapshot to `SKILL.md` so future activations immediately see the current inventory, TCU top-ten scope, repository/scoring coverage, and the fact that the broader research remains incomplete.
