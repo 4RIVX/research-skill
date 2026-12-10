@@ -4,7 +4,7 @@ A local-first project assessment workspace for PromptWars submissions. It connec
 
 ## Start
 
-Requires Node.js 20 or newer. No third-party packages are used.
+Requires Node.js 22 or newer. No third-party packages are used.
 
 From the repository root in PowerShell:
 
@@ -40,10 +40,10 @@ The **Load Resilia research example** button fills a source-pinned snapshot as a
 
 ## Validate
 
-Run the core/parser/rubric tests from the project root:
+Run the core, parser, rubric, and readiness tests from the project root:
 
 ```powershell
-node --test .\score-lab\tests\score-core.test.js
+npm --prefix .\score-lab test
 ```
 
 To run the application and its full manual workflow, start the server as above, load the Resilia example, inspect the TCU source/result caveats, rate each criterion, evaluate, verify that the result says **Internal estimate — not an official score**, then change a rating and save again to see progression. No competitor project is executed by this app.

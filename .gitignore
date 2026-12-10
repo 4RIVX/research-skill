@@ -28,3 +28,16 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Local research data and runtime state ###
+research/repositories/
+.agentbridge/
+.refact/
+
+### Node.js and local configuration ###
+node_modules/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
