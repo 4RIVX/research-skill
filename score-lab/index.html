@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10261f">
+    <meta name="description" content="Evidence-led, local-first competition project assessment and submission readiness workspace.">
+    <title>Competition Score Lab</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Skip to project evaluator</a>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Competition Score Lab home">
+        <span class="brand-mark" aria-hidden="true">CS</span>
+        <span>Competition <strong>Score Lab</strong></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="local-badge"><span aria-hidden="true">●</span> Local-first</span>
+        <button id="export-button" class="button button-quiet" type="button" disabled>Export assessment</button>
+      </div>
+    </header>
+
+    <main id="top" class="page-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Research-backed project review</p>
+          <h1 id="page-title">Make the evidence<br><em>match the ambition.</em></h1>
+          <p class="hero-copy">Assess your submission against the selected event’s evidence, turn gaps into actions, and keep every score clearly separated from organizer results.</p>
+        </div>
+        <aside class="hero-note" aria-label="Scoring disclaimer">
+          <span class="note-icon" aria-hidden="true">!</span>
+          <p><strong>Not an official judge.</strong> Published weights produce a local self-assessment. Unknown rubrics use an explicitly internal estimate—not a predicted leaderboard score.</p>
+        </aside>
+      </section>
+
+      <div class="workspace-grid">
+        <section id="workspace" class="panel editor-panel" aria-labelledby="workspace-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Your workspace</p>
+              <h2 id="workspace-title">Project assessment</h2>
+            </div>
+            <button id="load-example" class="button button-quiet" type="button">Load Resilia research example</button>
+          </div>
+
+          <form id="assessment-form" novalidate>
+            <section class="form-section" aria-labelledby="competition-title">
+              <div class="section-title-row">
+                <div>
+                  <p class="step-label">01 / Competition</p>
+                  <h3 id="competition-title">Choose the exact edition</h3>
+                </div>
+              </div>
+              <label class="field-label" for="competition-select">Competition and challenge</label>
+              <select id="competition-select" class="control" name="competition">
+              </select>
+              <p id="competition-status" class="field-hint"></p>
+              <p id="competition-factors" class="source-note"></p>
+              <p id="official-scoring-excerpt" class="rubric-excerpt" aria-live="polite"></p>
+              <div id="custom-rubric-editor" class="custom-rubric-editor" hidden>
+                <p class="step-label">Custom event setup</p>
+                <div class="form-grid">
+                  <div class="field field-wide">
+                    <label class="field-label" for="custom-event-name">Competition / edition name</label>
+                    <input id="custom-event-name" class="control" maxlength="120" placeholder="Exact event and edition">
+                  </div>
+                  <div class="field field-wide">
+                    <label class="field-label" for="custom-challenge-name">Challenge name</label>
+                    <input id="custom-challenge-name" class="control" maxlength="160" placeholder="Exact challenge title">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="custom-weight-model">Weight provenance</label>
+                    <select id="custom-weight-model" class="control">
+                      <option value="internal">Internal planning weights</option>
+                      <option value="user-published-weights">I entered published weights (self-assessment)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="custom-source-url">Official rubric source URL</label>
+                    <input id="custom-source-url" class="control" type="url" inputmode="url" placeholder="https://official-event-rules.example">
+                  </div>
+                  <div class="field field-wide">
+                    <label class="field-label" for="custom-criteria-lines">Criteria — one per line: label | weight | description</label>
+                    <textarea id="custom-criteria-lines" class="control" rows="6" placeholder="Problem fit | 30 | Address the stated users and constraints.&#10;Functionality | 25 | Demonstrate the complete primary workflow.&#10;Technical quality | 25 | Provide tests, reliability, and security evidence.&#10;Presentation | 20 | Make the working result clear and reviewable."></textarea>
+                    <p class="field-hint">Weights must total exactly 100. If you select published weights, an official HTTP(S) source is required; the app does not independently verify its contents.</p>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button id="apply-custom-rubric" class="button button-quiet" type="button">Apply custom rubric</button>
+                  <span id="custom-rubric-status" class="save-status" role="status" aria-live="polite"></span>
+                </div>
+              </div>
+              <div id="competition-sources" class="source-links"></div>
+            </section>
+
+            <section class="form-section" aria-labelledby="project-title">
+              <div>
+                <p class="step-label">02 / Project</p>
+                <h3 id="project-title">Describe what reviewers can verify</h3>
+              </div>
+              <div class="form-grid">
+                <div class="field field-wide">
+                  <label class="field-label" for="project-name">Project name</label>
+                  <input id="project-name" class="control project-field" name="projectName" maxlength="120" autocomplete="off" placeholder="e.g. Stockout Response Planner">
+                </div>
+                <div class="field field-wide">
+                  <label class="field-label" for="problem-statement">Competition problem statement</label>
+                  <textarea id="problem-statement" class="control project-field" name="problemStatement" rows="3" maxlength="3000" placeholder="Paste the official brief or summarize it with its source."></textarea>
+                </div>
+                <div class="field field-wide">
+                  <label class="field-label" for="project-summary">Project summary and primary user workflow</label>
+                  <textarea id="project-summary" class="control project-field" name="summary" rows="3" maxlength="3000" placeholder="Who uses it, what they do, and what useful result they get."></textarea>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="repository-url">GitHub repository</label>
+                  <input id="repository-url" class="control project-field" name="repositoryUrl" type="url" inputmode="url" placeholder="https://github.com/owner/repository">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="deployment-url">Deployment or demo URL</label>
+                  <input id="deployment-url" class="control project-field" name="deploymentUrl" type="url" inputmode="url" placeholder="https://your-demo.example">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="documentation-url">README / technical documentation</label>
+                  <input id="documentation-url" class="control project-field" name="documentationUrl" type="url" inputmode="url" placeholder="https://...">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="screenshot-urls">Screenshot / presentation artifact URLs</label>
+                  <textarea id="screenshot-urls" class="control project-field" name="screenshotUrls" rows="2" placeholder="One public image, slide, or demo-artifact URL per line"></textarea>
+                </div>
+                <div class="field field-wide">
+                  <label class="field-label" for="architecture">Architecture and technology</label>
+                  <textarea id="architecture" class="control project-field" name="architecture" rows="3" maxlength="3000" placeholder="Frontend, backend, data flow, APIs, persistence, deployment, and important boundaries."></textarea>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="ai-approach">AI / prompt approach (or explicitly say “not used”)</label>
+                  <textarea id="ai-approach" class="control project-field" name="aiApproach" rows="4" maxlength="3000" placeholder="Model, prompt, grounding, tools, output validation, fallback—or why deterministic logic is better."></textarea>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="test-evidence">Testing and reliability evidence</label>
+                  <textarea id="test-evidence" class="control project-field" name="testEvidence" rows="4" maxlength="3000" placeholder="Commands actually run, test paths, acceptance results, failure cases, and performance measurements."></textarea>
+                </div>
+                <div class="field field-wide">
+                  <label class="field-label" for="security-evidence">Security, privacy, and deployment boundaries</label>
+                  <textarea id="security-evidence" class="control project-field" name="securityEvidence" rows="3" maxlength="3000" placeholder="Secrets, permissions, input validation, sensitive data, deployment headers, and what has not been verified."></textarea>
+                </div>
+              </div>
+              <p class="field-hint privacy-hint">Your project details stay in this browser’s local storage. The app does not fetch your repository, submit forms to an event, or call an AI service.</p>
+            </section>
+
+            <section class="form-section" aria-labelledby="criteria-title">
+              <div class="criteria-heading">
+                <div>
+                  <p class="step-label">03 / Evidence by criterion</p>
+                  <h3 id="criteria-title">Score what you can demonstrate</h3>
+                </div>
+                <span id="weight-total" class="weight-total"></span>
+              </div>
+              <p class="scale-note"><strong>Self-rating scale:</strong> 0 = absent; 1 = claim only; 2 = partial; 3 = documented; 4 = demonstrated; 5 = reproducibly verified. Add a source path, test, screenshot, or demo step for every rating.</p>
+              <div id="criteria-list" class="criteria-list"></div>
+            </section>
+
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">Evaluate and save this review <span aria-hidden="true">→</span></button>
+              <button id="clear-workspace" class="button button-quiet" type="button">Clear workspace</button>
+              <span id="save-status" class="save-status" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </section>
+
+        <aside class="side-column" aria-label="Evaluation results and evidence">
+          <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
+            <div class="panel-heading compact-heading">
+              <div>
+                <p class="eyebrow">Your assessment</p>
+                <h2 id="result-title">Score and gaps</h2>
+              </div>
+              <span id="score-kind" class="result-kind">Not scored</span>
+            </div>
+            <div class="score-display">
+              <strong id="score-value">—</strong>
+              <span>/ 100</span>
+            </div>
+            <p id="score-explanation" class="score-explanation">Choose a competition and rate each criterion to calculate a local assessment.</p>
+            <div id="assessment-progress" class="assessment-progress" aria-live="polite"></div>
+            <div id="criterion-results" class="criterion-results"></div>
+            <div class="result-divider"></div>
+            <h3 class="subheading">Next best improvements</h3>
+            <ul id="improvement-list" class="improvement-list"><li>Add evidence and ratings to generate focused recommendations.</li></ul>
+          </section>
+
+          <section class="panel readiness-panel" aria-labelledby="readiness-title">
+            <div class="panel-heading compact-heading">
+              <div>
+                <p class="eyebrow">Before you submit</p>
+                <h2 id="readiness-title">Readiness checklist</h2>
+              </div>
+              <strong id="readiness-count" class="readiness-count">0 / 8</strong>
+            </div>
+            <progress class="readiness-progress" aria-label="Submission readiness" id="readiness-bar" max="100" value="0">0%</progress>
+            <ul id="readiness-list" class="readiness-list"></ul>
+          </section>
+
+          <section class="panel history-panel" aria-labelledby="history-title">
+            <div class="panel-heading compact-heading">
+              <div>
+                <p class="eyebrow">Iteration log</p>
+                <h2 id="history-title">Score progression</h2>
+              </div>
+              <button id="clear-history" class="text-button" type="button">Clear event history</button>
+            </div>
+            <div id="history-chart" class="history-chart" aria-label="Assessment score history"></div>
+            <ol id="history-list" class="history-list"><li class="empty-state">Your saved reviews will appear here.</li></ol>
+          </section>
+        </aside>
+      </div>
+
+      <section class="panel research-panel" aria-labelledby="research-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Existing research package</p>
+            <h2 id="research-title">Historical evidence for this challenge</h2>
+          </div>
+          <span id="research-status" class="research-status" role="status">Loading research records…</span>
+        </div>
+        <div class="research-grid">
+          <section aria-labelledby="standings-title">
+            <h3 id="standings-title" class="subheading">Recorded leaderboard evidence</h3>
+            <div id="leaderboard-evidence" class="evidence-list"><p class="empty-state">Reading the local leaderboard database…</p></div>
+          </section>
+          <section aria-labelledby="projects-title">
+            <h3 id="projects-title" class="subheading">Repository records tied to a result</h3>
+            <div id="historical-projects" class="evidence-list"><p class="empty-state">Reading the local repository database…</p></div>
+          </section>
+        </div>
+        <p id="research-boundary" class="research-boundary">Only sourced rank/result links are treated as comparisons. Event-related but unranked repositories, self-reported results, provisional boards, and unknown judged versions stay labeled as such.</p>
+        <div class="reference-links">
+          <a href="../references/research-case-studies.md" target="_blank" rel="noopener noreferrer">Case studies <span aria-hidden="true">↗</span></a>
+          <a href="../references/competitive-intelligence.md" target="_blank" rel="noopener noreferrer">Engineering patterns <span aria-hidden="true">↗</span></a>
+          <a href="../references/scoring-methodologies.md" target="_blank" rel="noopener noreferrer">Scoring evidence <span aria-hidden="true">↗</span></a>
+          <a href="../references/repository-reverse-engineering.md" target="_blank" rel="noopener noreferrer">Pinned source analysis <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <p><strong>Evidence before confidence.</strong> This tool organizes a human self-review; it cannot see private judging signals, validate a project’s claims automatically, or guarantee a score or rank.</p>
+        <p id="database-summary" class="database-summary">Research database status: loading.</p>
+      </footer>
+    </main>
+  </body>
+</html>
