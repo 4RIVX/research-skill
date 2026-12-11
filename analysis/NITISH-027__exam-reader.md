@@ -1,0 +1,14 @@
+# NITISH-027/exam-reader
+
+1. **Leaderboard context:** Nitish P, Challenge 10 (Syntax Squad event manager), **97.31**. Exam Reader is an accessibility/inclusion project for PromptWars × Techverse; that score does not apply. Owner identity and whether Techverse is the same official event remain C-grade.
+2. **Stack and layout:** Dependency-free static HTML/CSS/vanilla JS; `core.js` pure parsing/rules, `app.js` UI wiring, `reader-view.js`, `speech-controller.js`, `ai-aid.js`; optional Node HTTP server and Docker.
+3. **AI:** Optional Gemini rewording only, after unchecked-by-default consent plus click. Original question/marks stay unchanged; fixed prompt says do not solve, no tools/browsing, strict question/profile schema, bounded response and text-only rendering. Local deterministic guide is labeled as such when AI fails.
+4. **Tests:** 29 `node:test` declarations across `server.test.js` and `ui-modules.test.js`, plus hand-rolled `check()`/`ok()` core assertions in `tests.js` (aggregate not stated). Optional Python/Playwright browser suites; exact case count and coverage config are absent. Tests not run.
+5. **Automation and types:** Node built-in tests and `node --check`; no TypeScript, CI workflow, linter or formatter configuration. No `SECURITY.md` or coverage config found.
+6. **Security:** Same-origin API, 24 KB request cap, 6,000-char question bound, 10s timeout, 6 req/min and 60/hour process quotas, two concurrent calls, output limits, static-file allowlist, CSP and security headers. README warns quotas reset on restart and do not guarantee billing limits.
+7. **Accessibility:** Semantic controls, focus/skip links, screen-reader announcements, keyboard popovers, reduced motion and local speech fallback; optional Playwright checks. No axe/Lighthouse result.
+8. **Efficiency:** Parsing/statistics cache, speech token index, no third-party runtime dependencies, request cancellation and memory-only AI response reuse; no bundle metrics.
+9. **Docs/evidence:** README is unusually explicit about consent, privacy, failure modes, assumptions and evaluation limits; it maps modules and test purposes. Questions are not logged or persisted; only the selected question/profile goes to Google after consent.
+10. **Google services:** Gemini API, optional Google Cloud Run and Secret Manager; Render is another hosting option. Web Speech API is local browser functionality.
+11. **Git history:** 2 commits, 1 remote branch; first and latest commit 2026-11-22.
+12. **PromptWars clue/red flags:** README quote: “Built by Nitish Prabagaran for PromptWars x Techverse.” It is not Syntax Squad’s event-manager brief; free-tier text and public endpoint quota limitations are disclosed, and no evaluation score is promised.
