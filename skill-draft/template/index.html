@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A local, no-key PromptWars demo starter." />
+    <title>PromptWars Starter</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="app" aria-labelledby="page-title">
+      <h1 id="page-title">PromptWars Starter</h1>
+      <p id="status" role="status">Demo mode — no external service or API key is used.</p>
+      <label for="question">Your question</label>
+      <input id="question" name="question" autocomplete="off" />
+      <button id="answer" type="button">Show demo guidance</button>
+      <output id="result" aria-live="polite"></output>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #172554;
+  background: #f8fafc;
+}
+
+body {
+  margin: 0;
+  min-width: 20rem;
+}
+
+main {
+  max-width: 42rem;
+  margin: 10vh auto;
+  padding: 2rem;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 1rem;
+}
+
+button,
+input {
+  min-height: 2.75rem;
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 3px;
+}
+
+#result {
+  display: block;
+  min-height: 3rem;
+  margin-top: 1rem;
+}
