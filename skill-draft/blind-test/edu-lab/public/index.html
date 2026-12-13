@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A simple interactive experiment with slope and intercept." />
+    <title>Experiment Lab — change one variable</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the experiment</a>
+    <header><p class="eyebrow">A small math experiment</p><h1>Experiment Lab</h1><p>Change a rule and observe what happens.</p></header>
+    <main id="main">
+      <section aria-labelledby="question-title">
+        <h2 id="question-title">What changes when the slope changes?</h2>
+        <p>We will use the simple rule <code>y = slope × x + intercept</code>. Change one setting, then compare the graph and example output.</p>
+        <label for="slope">Slope: <output id="slope-value" for="slope">1</output></label>
+        <input id="slope" type="range" min="-3" max="3" step="1" value="1" />
+        <label for="intercept">Intercept: <output id="intercept-value" for="intercept">0</output></label>
+        <input id="intercept" type="range" min="-4" max="4" step="1" value="0" />
+        <p id="status" role="status" aria-live="polite"></p>
+        <figure>
+          <svg id="plot" viewBox="0 0 300 180" role="img" aria-labelledby="plot-title plot-description">
+            <title id="plot-title">Line graph for the current experiment</title>
+            <desc id="plot-description">The graph updates when the slope or intercept changes.</desc>
+            <line class="axis" x1="0" y1="90" x2="300" y2="90" />
+            <line class="axis" x1="150" y1="0" x2="150" y2="180" />
+            <polyline id="line" points="" />
+          </svg>
+          <figcaption>Illustrative graph for the displayed equation; it is not measured data.</figcaption>
+        </figure>
+        <p id="result" class="result"></p>
+      </section>
+    </main>
+    <footer><p>Try changing only one value at a time to see its effect.</p></footer>
+  </body>
+</html>

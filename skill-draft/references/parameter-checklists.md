@@ -1,44 +1,38 @@
-# Per-parameter evidence checklist
+# Evidence-based parameter checklists
 
-These are engineering checks, not confirmed evaluator internals. Recommendations below are **WEAK** unless marked otherwise.
+Repo counts refer to source-inspected projects, not independent score experiments. They establish observed patterns only; they do not prove that the evaluator rewards them. User-owned repositories were excluded.
 
-## Problem Statement Alignment — High in captured Virtual page
+## Problem Statement Alignment
 
-- Map every brief requirement to a user-facing behavior, implementation path, and verification artifact.
-- Use the stated persona, constraints, and real-world context; label assumptions and unavailable data.
-- Keep the main workflow demonstrable in the no-key demo; avoid unsupported claims in the README.
-- Provide a requirement-to-evidence table. **[WEAK]**
+- Map each requirement to a visible user outcome, implementation path, and test or evidence item. This mapping is explicit in AirWise, SmartStadium, Delta, Carbon-Twin, and EcoStep. **[VERIFIED_PATTERN; n=5 repos; score effect UNKNOWN]**
+- Keep assumptions, sample data, missing provider data, and limitations explicit in the UI and docs. AirWise, Vayu, AirAlly, Wayfare, and Delta distinguish estimates/fallbacks or document limits. **[VERIFIED_PATTERN; n=5 repos; score effect UNKNOWN]**
 
-## Code Quality — High in captured Virtual page
+## Security
 
-- Use small, cohesive modules; explicit names and types; centralize error handling; remove dead code and generated artifacts from source review.
-- Keep strict compiler/lint settings and document how to run them; review the most important user paths and failure paths.
-- Add comments only where they explain domain rationale; keep formatting consistent. **[WEAK]**
+- Validate data at each untrusted boundary and cap request size/rate where a server endpoint exists. Source examples include AirWise, AirAlly, Vayu, Delta, and Wayfare. **[VERIFIED_PATTERN; n=5 repos; score effect UNKNOWN]**
+- Keep provider credentials server-side; compute authoritative domain values in deterministic code, not in generated model text. Direct examples include AirAlly, Vayu, Delta, EcoStep, and EcoPilot. **[VERIFIED_PATTERN; n=5 repos; score effect UNKNOWN]**
 
-## Security — Medium in captured Virtual page
+## Efficiency
 
-- Keep API credentials on the server; validate and bound input; sanitize rendered content; configure secure headers and rate limits for exposed endpoints.
-- Fail closed for unsafe model output; avoid storing sensitive uploads unless necessary; document retention and deletion.
-- Run dependency audit and secret scan; record the exact date/tool/result. **[WEAK]**
+- Measure real files, dependency counts, request behavior, and built payload before optimizing. Static measurements of 14 repos found source sizes from 2,758 to 16,453 nonblank lines; that range does not identify a score threshold. **[VERIFIED_MEASUREMENT; n=14 repos; score effect UNKNOWN]**
+- Do not prescribe lazy loading or caching as universal score drivers: Vayu and Delta lazy-load selected routes/charts, while AirWise preloads many small modules. **[VERIFIED_CONTRAST; n=3 repos; no common score-separating rule]**
 
-## Efficiency — Medium in captured Virtual page
+## Testing
 
-- Bound request sizes/timeouts/retries; cache only safe, non-sensitive data; avoid repeated network/model calls.
-- Lazy-load large routes/assets; report actual build payload and measure runtime behavior on a representative device.
-- Do not optimize from unverified README claims. **[WEAK]**
+- Put domain calculations in deterministic functions and test normal, boundary, missing-data, and invalid-input behavior. Examples include Carbon-Twin, EcoStep, Delta, AirWise, and Wayfare. **[VERIFIED_PATTERN_IN_SOURCE; n=5 repos; tests NOT_RUN]**
+- Test request handlers and the primary workflow separately where a backend/UI exists; use fixtures rather than live model calls. Examples include Delta, AirWise, and Pranalika. **[VERIFIED_PATTERN_IN_SOURCE; n=3 repos; tests NOT_RUN]**
+- Count test files separately from test cases and executed results; README totals remain claims until reproduced. **[VERIFIED_MEASUREMENT_POLICY; n=14 repos]**
 
-## Testing — Low in captured Virtual page
+## Accessibility
 
-- Cover domain calculations, validation boundaries, error/fallback paths, and at least one key user workflow.
-- Set explicit coverage targets only when measured; distinguish test files, test cases, and executed pass/fail counts.
-- Keep tests deterministic and avoid live model/API calls. **[WEAK]**
+- Use semantic landmarks, a skip link, visible keyboard focus, and associated labels in the main workflow. Source examples include SmartStadium, Wayfare, EcoStep, AirAlly, and Pranalika. **[VERIFIED_PATTERN_IN_SOURCE; n=5 repos; conformance NOT_RUN]**
+- Announce changing results/errors through text and status/live regions; do not make color the only status cue. Examples include SmartStadium, AirAlly, Wayfare, and Pranalika. **[VERIFIED_PATTERN_IN_SOURCE; n=4 repos; conformance NOT_RUN]**
 
-## Accessibility — Low in captured Virtual page
+## Basic Code Quality
 
-- Use semantic landmarks and labels, keyboard-operable controls, visible focus, sufficient contrast, and announced async states.
-- Run axe on primary pages; manually test keyboard flow and zoom/responsive behavior. **[WEAK]**
+- Use strict types, small cohesive functions, one clear structure, and remove dead code/leftovers. **[USER_DIRECTED; n=0 repo-derived rules; no CQ driver research]**
 
-## Cross-cutting submission readiness
+## Optional / weak ideas
 
-- Verify public visibility, one branch, size below the event limit, deployed link, demo video, required post, and event-specific attempt policy. **[VERIFIED for captured Virtual pages; recheck event]**
-- Include concise architecture, setup, demo-mode, limitation, and Google-service sections with evidence links. **[WEAK]**
+- Add caching only with a freshness policy and visible provenance; only two of the sampled implementations were inspected deeply enough to compare this behavior. **[WEAK; n=2 repos]**
+- Add route-level lazy loading for heavy noncritical views when a build measurement shows a benefit. **[WEAK; n=2 repos]**

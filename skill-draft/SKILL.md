@@ -1,20 +1,35 @@
-# PromptWars project quality skill
+# PromptWars skill: build from a problem statement
 
-Use this playbook when starting or refining a PromptWars submission. It consolidates the relevant research in this repository; no separate `ai-evaluated-hackathon-repo` source is present here to merge.
+Use this playbook when only the challenge brief is available. It helps produce a focused, reviewable project; it does **not** predict or guarantee a score. Comparisons use only non-user-owned projects with documented same-challenge evidence.
 
 ## Workflow
 
-1. **Extract the brief and current event rules.** Write every requirement as a user outcome and a testable acceptance criterion. Capture event-specific criteria, impact tiers, submission limits, attempt-selection rule, repository size/branch rules, and required links. Mark facts `VERIFIED`, source statements `CLAIMED`, statistical fits `FIT`, and reasoning `INFERRED`. **[VERIFIED: Virtual Challenge 5/6 captures; FIT: `references/weights-and-loss-ledger.md`]**
-2. **Build the smallest complete product.** Map each requirement to a screen, behavior, code location, and test before adding infrastructure. Keep the primary user workflow usable without an API key; use a deterministic demo/fallback and never put provider secrets in browser code. **[WEAK: repository README/code observations; not a score-causality claim]**
-3. **Make quality evidence discoverable.** Keep modules small and typed, validate inputs and model outputs, centralize errors, test expected and failure paths, check keyboard/screen-reader behavior, and document limitations and decisions. **[WEAK: comparative repository observations; see `references/cq-drivers.md`]**
-4. **Measure and review before submission.** Run `tools/measure.sh <repo>` for reproducible static inventory. In a disposable, secret-free sandbox, install dependencies with lifecycle scripts disabled, disable network, then run lint, typecheck, unit/integration tests, coverage, build, and available security/a11y checks. Do not equate README claims with test results. **[VERIFIED: safety policy from the project plan; check-list: `references/parameter-checklists.md`]**
-5. **Submit evidence, not promises.** The README should include a requirement-to-evidence table with exact file/test/command references, real setup instructions, demo mode, Google-service usage, known limitations, and current metrics with dates. Verify the public repo, branch count, size, demo, and event-specific submission fields. **[VERIFIED: Virtual event capture; event-specific applicability must be checked]**
+1. **Freeze the inputs.** Copy the exact problem statement and current event rules into `BRIEF.md`; keep tiers, submission requirements, limits, dates, and assumptions separate. Mark evidence `VERIFIED`, `CLAIMED`, `FIT`, or `HYPOTHESIS`. **[USER_DIRECTED WORKFLOW; n=0 score-driver evidence]**
+2. **Map requirements before coding.** For every requirement, write a user outcome, visible behavior, implementation path, test/verification, and source or assumption. Do not invent missing requirements. **[USER_DIRECTED WORKFLOW; n=0 score-driver evidence]**
+3. **Choose one core flow.** Build one complete user journey first and cover every essential requirement before adding features. **[USER_DIRECTED WORKFLOW; n=0 score-driver evidence]**
+4. **Use a practical structure.** See `references/stack-and-structure.md` for a default template; keep pure domain logic separate from UI and provider adapters. Framework choice is not a score claim. **[VERIFIED_PATTERN; n=5 repos show domain separation; score effect UNKNOWN]**
+5. **Keep the core flow useful without keys.** Use deterministic behavior and clearly labeled sample data; AI may explain verified facts, but must not invent measurements, prices, dates, or safety-critical decisions. **[VERIFIED_PATTERN; n=5 repos; causal score effect UNKNOWN]**
+6. **Create evidence as you build.** Test core calculations, invalid inputs, fallbacks, and one primary workflow; label each check `PASS`, `FAIL`, or `NOT_RUN`. README badges remain claims until reproduced. **[USER_DIRECTED WORKFLOW; n=0 score-driver evidence]**
+7. **Recheck current event rules.** Run `skill-draft/scripts/pre-submit-gate.sh <project>` and verify public visibility, size, branches, secrets, submission fields, deadline, and attempts. Captured Virtual rules are historical and event-specific. **[VERIFIED for captured pages; current event must be rechecked]**
 
-## Gates
+## Five-parameter checklists
 
-- **Brief gate:** every required outcome has a visible implementation and a test or explicit, justified non-test validation. **[WEAK]**
-- **Safety gate:** no secrets in history or client bundle; validated input/output; safe errors; legal/health disclaimers where relevant. **[WEAK]**
-- **Quality gate:** lint/typecheck/tests/coverage/build/audit and accessibility checks are recorded as pass, fail, or not run with a reason; the gate script refuses arbitrary project execution outside an explicitly prepared sandbox. **[VERIFIED: design/safety requirement; not evaluator feedback]**
-- **Evidence gate:** README claims match measured output; no copied README/code or fabricated metrics; event requirements are checked against the current event, not inherited from another edition. **[VERIFIED: project evidence rules]**
+Use `references/parameter-checklists.md` for the evidence-backed checks and per-rule repo counts. These are engineering patterns, not proven evaluator internals.
 
-The score estimator is only a `FIT`-weighted diagnostic, not a predictor or a substitute for the platform evaluator. Held-out error is materially larger than fit error; see the ledger before using its output.
+## Basic Code Quality habits
+
+Use strict types, small cohesive functions, one clear structure, no dead code, and no generated leftovers. These are user-directed basics, **not conclusions from the repository comparison** (`n=0` repos used to derive them).
+
+## README and submission gates
+
+Use `template/README.md` to map each requirement to implementation and verification. The observed Virtual rules included a public repository, one branch, under 10 MB, and no secret-bearing configuration; recheck the active event. Do not commit credentials, private data, or bot-generated branches.
+
+The gate reports static checks and project commands separately. Third-party code must only be executed in a disposable, secret-free Docker sandbox with network disabled after dependency installation. Do not run project scripts on the host as a shortcut.
+
+## Optional / weak hypotheses
+
+- Use **3–5k nonblank authored lines** as an initial planning budget, then expand only for mapped requirements. This range is not supported as a score predictor: only 4/14 measured local repositories fell in it, and median size was 6,654.5 lines. **[INFERRED; n=14]**
+- Prefer TypeScript + React/Vite only when the brief needs a stateful UI; a smaller static app may be more appropriate. The sample contains multiple stacks and no score-separating framework. **[HYPOTHESIS; n=14]**
+- Lazy-load noncritical routes and cache provider data only when freshness is visible and measured. **[WEAK; implementation varies across reviewed repos]**
+- A richer feature set or larger test count may help reviewability, but neither was shown to cause higher scores. **[UNKNOWN]**
+- No authoritative numeric weights or calibrated score estimator are used. Treat any target such as “about 97.78” as an aspiration, not a prediction.

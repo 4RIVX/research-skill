@@ -105,17 +105,14 @@ The CQ 89 repo is not distinguished by a simple size or test-file advantage: Bre
 - **Carbon-Footprint-Tracker (Attempt 1 → 2; no Attempt 3):** both scores were 96.51 and CQ was 88 on both. The selected attempt-index snapshots resolve to the same repository commit, so there is no code diff between those proxies; exact submission timestamps remain unknown.
 - **CivicResolve (Attempt 1 → failed Attempt 2; no Attempt 3):** Attempt 1 scored 96.51/CQ 88; Attempt 2 failed and has no score. The candidate tree changed by 51 files (+2,053/−464 lines), but the submission page contains no repository URL, so this diff cannot be tied conclusively to the scored submission.
 
-**Conclusion:** CQ did not move across the available revisions for any repo with repeat scores, even where tracked code and tests changed substantially. Because the evaluator exposes scores but no criterion-level explanation, the evidence shows *that* CQ stayed constant, not *why*. Public searches found three new qualifying full breakdowns, now added as `CLAIMED` rows in `data/subscores.csv`; Arsalan Shaikh’s existing 97.92/CQ 86 report remains there as well. EcoPilot and Vayu each report 97.27/CQ 89 and are below both requested thresholds, so they were not added again.
+**Conclusion (historical Phase 2 scope):** CQ did not move across the revisions captured in that earlier, user-owned-repository study; this is not evidence used for the revised Phase 4 skill. Separate-event scorecards have been excluded from the active Phase 4 dataset. Arsalan Shaikh’s pre-existing 97.92/CQ 86 report remains a historical `CLAIMED` row and is not used in Phase 4 comparisons.
 
-Qualifying external score reports (all `CLAIMED`, transcribed from participant posts):
+Previously recorded external score report (historical `CLAIMED` entry; not used in Phase 4):
 
-- [Aditya Raj — LegalLens](https://www.linkedin.com/posts/aditya-raj-b44951294_promptwars-hack2skill-googlefordevelopers-activity-7509730417604849664-jDZr): 98.5 overall; CQ 100, Security 100, Efficiency 90, Testing 100, Accessibility 100, Alignment 100.
-- [Jayant T. — Anubandh](https://www.linkedin.com/posts/jayant-t-a66142411_promptwars-anubandh-generativeai-activity-7509185794687832065-Q0b9): 99.25 overall; CQ 100, Security 100, Efficiency 95, Testing 100, Accessibility 100, Alignment 100.
-- [Vaishnavi Kamthe — ClauseGuard](https://www.linkedin.com/posts/vaishnavi-kamthe-b9417a2b4_hack2skill-promptwars-ai-activity-7508505047828443136-nz7r): 98.5 overall; CQ 100, Security 100, Efficiency 90, Testing 100, Accessibility 100, Alignment 100.
 - [Arsalan Shaikh](https://www.linkedin.com/posts/arsalanshaikh123_promptwars-googlefordevelopers-hack2skill-activity-7472617516389797888-ePcR): 97.92 overall; CQ 86, Security 98, Efficiency 100, Testing 98, Accessibility 96, Alignment 100. This row pre-existed the current search.
 
 ### Reproducibility and completeness
 
 - **VERIFIED by script:** `data/own_repo_attempt_metrics.csv` contains 15 attempt-index rows: 14 scored and one failed retry; each row includes the score fields, repository URL status, commit SHA/date, static inventory, and unrun-check flags.
-- `data/subscores.csv` now has 36 rows (14 `VERIFIED`, 22 `CLAIMED`), including the three new qualifying external reports and the previously recorded Arsalan report.
+- `data/subscores.csv` has 33 rows after out-of-scope rows were removed (14 `VERIFIED`, 19 `CLAIMED`); those counts are current, not the original Phase 2 snapshot.
 - No `npm install`, build, app launch, tests, or other repository scripts were run. Other-repository Phase 3 work was not started.

@@ -156,6 +156,7 @@ def measure(root_arg: str) -> dict[str, Any]:
         and any(part.lower() in {"docs", "documentation"} for part in p.parts)
         and not any(part in SKIP_DIRS for part in p.parts)
     )
+    largest_source = max(files, key=lambda path: path.stat().st_size, default=None)
     return {
         "repo": root_arg, "status": repository_status, "evidence": "VERIFIED_STATIC",
         "tracked_files": tracked_files, "source_files": len(files),
@@ -164,6 +165,7 @@ def measure(root_arg: str) -> dict[str, Any]:
         "function_count_heuristic": len(funcs), "function_length_max_heuristic": max(funcs, default=0),
         "function_length_p95_heuristic": round(statistics.quantiles(funcs, n=20)[18]) if len(funcs) >= 20 else max(funcs, default=0),
         "branch_token_count_heuristic": branches, "duplicate_six_line_windows_across_files": duplicate_windows(files),
+        "largest_source_file": largest_source.relative_to(root).as_posix() if largest_source else "NA",
         "largest_source_file_bytes": max(sizes, default=0),
         "p95_source_file_bytes": round(statistics.quantiles(sizes, n=20)[18]) if len(sizes) >= 20 else max(sizes, default=0),
         "test_file_count_not_test_count": test_files, "package_manifest_count": manifests,
