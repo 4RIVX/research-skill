@@ -59,3 +59,9 @@ The two projects in `skill-draft/blind-test/` use the official 7Blocks Education
 - The existing `4RIVX/research-skill` GitHub repository was measured at **11,563 KB** before this Phase 4 commit, already above the requested 10 MB cap. This task did not rewrite history or delete existing data; a push cannot honestly be described as satisfying the cap. Any size-reduction plan would need explicit approval because it may require removing or rewriting existing repository content/history.
 
 **Outcome:** the reusable skill and evidence-labeled comparisons are usable as a starting point, but neither a ~97.78 score nor 100s on the five other parameters can be promised. Complete the uniform eight-file reviews, run sandboxed verification when Docker is available, compare holdouts against same-track repos, and resolve the repository-size constraint before claiming full completion.
+
+## 7. Follow-up on pending checks (2026-12-13)
+
+- **AirAlly (`Samcode-16/AirAlly`) — VERIFIED in an isolated container:** transferred a disposable copy into `node:22-bookworm-slim`; the D: bind mount was empty, so Docker's `docker cp` path was used instead. Installed from the checked-in lockfile with `npm ci --ignore-scripts --no-audit --no-fund` while network-connected, then disconnected the container from the network before running project commands.
+- **Results:** `npm run typecheck` passed; `npm test` passed 45/45 tests across six files, including eight accessibility tests; `npm run build` passed with Next.js 15.5.29. The project has no lint script, so lint was not run; dependency audit was not run because network access was disabled after installation.
+- The disposable container was removed. The original checkout was not used as the execution directory or modified. This is one completed runtime check, not completion of the 14-repository matrix or the uniform code review.
