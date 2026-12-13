@@ -3,18 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A local, no-key PromptWars demo starter." />
-    <title>PromptWars Starter</title>
+    <meta name="description" content="A focused, no-key PromptWars project starter." />
+    <title>Brief-to-outcome starter</title>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <main id="app" aria-labelledby="page-title">
-      <h1 id="page-title">PromptWars Starter</h1>
-      <p id="status" role="status">Demo mode — no external service or API key is used.</p>
-      <label for="question">Your question</label>
-      <input id="question" name="question" autocomplete="off" />
-      <button id="answer" type="button">Show demo guidance</button>
-      <output id="result" aria-live="polite"></output>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <span class="brand">PromptWars project starter</span>
+      <span id="mode" class="mode" role="status">Demo mode — no API key configured.</span>
+    </header>
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="page-title" class="hero">
+        <p class="eyebrow">Adapt this flow to the active brief</p>
+        <h1 id="page-title">Turn a challenge brief into a useful next step</h1>
+        <p class="intro">This starter has one validated server endpoint, a deterministic no-key response, and an optional server-side Gemini adapter. Replace the generic demo with a brief-grounded domain flow.</p>
+      </section>
+      <form id="answer-form" novalidate>
+        <label for="question">What do you need help with?</label>
+        <textarea id="question" name="question" maxlength="500" rows="4" required aria-describedby="question-help"></textarea>
+        <p id="question-help" class="hint">Up to 500 characters. Do not enter private information.</p>
+        <button id="submit" type="submit">Get an answer</button>
+      </form>
+      <p id="error" class="error" role="alert" hidden></p>
+      <section aria-labelledby="result-heading" class="result-card">
+        <h2 id="result-heading">Result</h2>
+        <p id="result" role="status" aria-live="polite" aria-atomic="true">A deterministic demo response appears here.</p>
+      </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

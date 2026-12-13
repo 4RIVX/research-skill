@@ -1,33 +1,69 @@
-import { describe, expect, it } from "vitest";
-import { attachDemoControls, showDemoGuidance } from "./main";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { mountApp } from "./main.js";
 
-describe("showDemoGuidance", () => {
-  it("asks for input when the value is blank", () => {
-    expect(showDemoGuidance("  ")).toContain("Enter a question");
+const markup = `
+  <form id="answer-form">
+    <textarea id="question"></textarea>
+    <button id="submit" type="submit">Get an answer</button>
+  </form>
+  <p id="mode"></p><p id="result"></p><p id="error" hidden></p>
+`;
+
+function mount(fetcher: typeof fetch) {
+  document.body.innerHTML = markup;
+  mountApp(document, fetcher);
+  return {
+    form: document.querySelector<HTMLFormElement>("#answer-form")!,
+    question: document.querySelector<HTMLTextAreaElement>("#question")!,
+    result: document.querySelector<HTMLElement>("#result")!,
+    error: document.querySelector<HTMLElement>("#error")!,
+  };
+}
+
+describe("browser flow", () => {
+  beforeEach(() => {
+    document.body.innerHTML = "";
   });
 
-  it("returns deterministic guidance for a question", () => {
-    expect(showDemoGuidance("How can I plan?"))
-      .toContain("Demo response for: How can I plan?");
+  it("requires non-empty input before making a request", () => {
+    const fetcher = vi.fn<typeof fetch>();
+    const ui = mount(fetcher);
+    ui.form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    expect(ui.error.textContent).toContain("Enter a question");
+    expect(fetcher).not.toHaveBeenCalled();
   });
 
-  it("updates the live output when the demo button is clicked", () => {
-    document.body.innerHTML = `
-      <label for="question">Your question</label>
-      <input id="question" />
-      <button id="answer" type="button">Show demo guidance</button>
-      <output id="result" aria-live="polite"></output>
-    `;
-    attachDemoControls(document);
+  it("renders provider text as text, never as HTML", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
+      new Response(JSON.stringify({ answer: "<img src=x onerror=alert(1)>", source: "gemini" }), { status: 200 }),
+    );
+    const ui = mount(fetcher);
+    ui.question.value = "How do I start?";
+    ui.form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    await vi.waitFor(() => expect(ui.result.textContent).toContain("<img"));
+    expect(ui.result.querySelector("img")).toBeNull();
+  });
 
-    const input = document.querySelector<HTMLInputElement>("#question");
-    const button = document.querySelector<HTMLButtonElement>("#answer");
-    const result = document.querySelector<HTMLOutputElement>("#result");
-    expect(input).not.toBeNull();
-    expect(button).not.toBeNull();
-    expect(result).not.toBeNull();
-    input!.value = "How is the air today?";
-    button!.click();
-    expect(result!.textContent).toContain("Demo response for: How is the air today?");
+  it("rejects malformed success bodies and reports HTTP failures safely", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
+      new Response(JSON.stringify({ answer: "", source: "demo" }), { status: 200 }),
+    );
+    const ui = mount(fetcher);
+    ui.question.value = "A valid question";
+    ui.form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    await vi.waitFor(() => expect(ui.error.textContent).toContain("invalid response"));
+
+    fetcher.mockResolvedValue(new Response("{}", { status: 429 }));
+    ui.form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    await vi.waitFor(() => expect(ui.error.textContent).toContain("could not be completed"));
+  });
+
+  it("shows a generic failure on network or malformed response", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockRejectedValue(new Error("secret-bearing failure"));
+    const ui = mount(fetcher);
+    ui.question.value = "A valid question";
+    ui.form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    await vi.waitFor(() => expect(ui.error.textContent).toContain("Network error"));
+    expect(ui.error.textContent).not.toContain("secret-bearing");
   });
 });

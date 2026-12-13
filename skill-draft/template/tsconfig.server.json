@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": "./src",
+    "outDir": "./dist-server",
+    "noEmit": false,
+    "esModuleInterop": true,
+    "types": ["node"]
+  },
+  "include": ["src/app.ts", "src/assistant.ts", "src/rate-limit.ts", "src/schemas.ts", "src/server.ts"],
+  "exclude": ["src/**/*.test.ts"]
+}

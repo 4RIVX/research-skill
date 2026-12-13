@@ -1,7 +1,9 @@
 # Assumptions and limitations
 
-- The prompt brief has not been selected; this is a starter, not a challenge submission.
-- Demo responses are deterministic examples, not model output or factual recommendations.
-- No Google APIs, database, authentication, or deployment service is configured.
-- Accessibility automation is a smoke check, not proof of complete WCAG conformance.
-- All future claims require a source or a reproducible measurement (**evidence policy**).
+- No challenge brief was selected; this is an adaptable starter, not a completed submission.
+- Demo mode returns generic text and does not provide domain advice or live data.
+- Gemini is optional and called server-side only. A configured model prompt must be grounded in the selected brief and verified data before release.
+- The in-memory rate limiter is process-local; use shared storage in a scaled deployment and configure trusted proxy identity explicitly.
+- No database, authentication, deployment target, or Google Cloud project is configured.
+- Playwright/axe is an automated smoke check, not proof of full WCAG conformance.
+- Score effects are unknown; all future factual claims require a source or reproducible measurement.
