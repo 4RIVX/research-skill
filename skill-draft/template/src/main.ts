@@ -16,7 +16,7 @@ function parseAnswer(value: unknown): AnswerResponse | null {
   return { answer: candidate.answer, source: candidate.source };
 }
 
-export function mountApp(root: ParentNode, fetcher: Fetcher = fetch): void {
+export function mountApp(root: ParentNode, fetcher: Fetcher = fetch.bind(globalThis)): void {
   const form = root.querySelector<HTMLFormElement>("#answer-form");
   const question = root.querySelector<HTMLTextAreaElement>("#question");
   const button = root.querySelector<HTMLButtonElement>("#submit");
