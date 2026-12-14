@@ -11,7 +11,7 @@ Tags: `OBSERVED` (source, not runtime proof), `CLAIMED` (README/post), `STANDARD
 
 ## Fixed workflow
 
-1. **Freeze brief/rules.** Save the exact brief, criteria/tiers, deadline, attempts and selection policy, form fields, limits, and manual-round instructions to `BRIEF.md`; cite sources and mark gaps `UNKNOWN`. **Done:** every rule and unknown is recorded; no attempt-selection rule is inferred.
+1. **Freeze brief/rules.** Treat the problem statement alone as enough to start; follow `references/problem-statement-only.md`. Save the exact brief and any verifiable criteria, deadlines, attempts, form fields, limits, and manual-round rules to `BRIEF.md`; cite sources and mark inaccessible details `UNKNOWN`. **Done:** requirements are separated from assumptions and work can proceed without waiting on optional preferences.
 2. **Map requirements.** Break the brief into atomic rows: persona/outcome, UI, data/provenance, code path, demo, acceptance test, proof. **Done:** every requirement maps to behavior, code, and verification or a stated blocker.
 3. **Choose scope/stack.** Select one persona and smallest complete journey; preserve must-haves, list exclusions, use a familiar locked stack, and separate domain/UI/API/provider. **Done:** one end-to-end flow is scoped.
 4. **Adapt `template/`.** Rename app, routes, map, demo, docs, and tests; retain strict types, server-only secrets, schemas, headers, rate limits, and no-key mode. **Done:** no generic placeholder masquerades as challenge behavior.
@@ -20,7 +20,7 @@ Tags: `OBSERVED` (source, not runtime proof), `CLAIMED` (README/post), `STANDARD
 7. **Prepare the manual round.** Follow `references/manual-round.md`: deploy and verify the live app, write honest change/GenAI descriptions, record a concise accessible demo video, prepare an original LinkedIn post, and run the similarity check against authorized public reference repos. **Done:** every required artifact is reachable, accurate, and distinct; no unsupported quality claims remain.
 8. **Run gates in secret-free Docker.** Install with network; then lint, typecheck, tests/coverage, axe browser test, build, and audit. Disable network after install except for required audit/provider stubs. **Done:** dated `PASS`/`FAIL`/`NOT_RUN` for each; fix or explain failures.
 9. **Pre-submit gate.** Run `python <skill-folder>/scripts/pre-submit-gate.py <project>`; check one branch, public repo, <10 MB, no bot branches/secrets in worktree or history; recheck current event rules. **Done:** all applicable checks pass; local-only is not a remote check.
-10. **Attempts.** Attempt 1 is the baseline. Follow the verified event policy thereafter; change only the weakest scored parameter and rerun gates. **Done:** each attempt has immutable evidence; never assume best/latest selection.
+10. **Attempts.** Attempt 1 is the complete baseline. Follow the verified event policy thereafter; change one thing at a time to address the weakest evidenced parameter, or a verified high-risk defect when sub-scores are unavailable, then rerun gates. **Done:** each attempt has immutable evidence; never assume best/latest selection.
 
 ## Core MUSTs
 
@@ -31,6 +31,10 @@ Tags: `OBSERVED` (source, not runtime proof), `CLAIMED` (README/post), `STANDARD
 - **Accessibility — OBSERVED ≥5 + STANDARD:** landmarks, labels, focus, live status, reduced motion, axe; aim 44×44px targets where practical.
 - **Efficiency — OBSERVED in several, not a score separator:** measure output; split/cache only for measured gains and visible freshness.
 - **Basic Code Quality — USER_DIRECTED:** strict types, short cohesive functions, one clear structure, no dead code or generated leftovers.
+
+## Score discipline
+
+No evidence shows that larger repositories, more tests by themselves, or a specific caching/splitting pattern raises scores. Build the smallest complete, polished journey; add features and tests for requirements and risk, and optimize only against measurements. Do not treat the leaderboard goal as a formula or guarantee.
 
 ## Submission definition
 

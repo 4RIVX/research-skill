@@ -54,6 +54,7 @@ def main() -> int:
         ROOT / "references" / "definition-of-done.md",
         ROOT / "references" / "evidence-and-caveats.md",
         ROOT / "references" / "manual-round.md",
+        ROOT / "references" / "problem-statement-only.md",
         ROOT / "references" / "self-audit.md",
         ROOT / "template" / ".github" / "workflows" / "ci.yml",
         ROOT / "template" / "SECURITY.md",

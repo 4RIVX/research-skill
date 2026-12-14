@@ -8,7 +8,7 @@ Copy the contents of this folder so `SKILL.md` is at `%USERPROFILE%\.junie\skill
 
 ## Start from a problem statement
 
-1. Copy the exact brief and event rules into `BRIEF.md`, recording links, capture date, unknowns, deadlines, fields, limits, and attempt-selection uncertainty.
+1. Start with the exact problem statement; it is enough to proceed. Follow `references/problem-statement-only.md` to record the brief, check official public rules when accessible, and label unavailable rules and assumptions instead of guessing.
 2. Fill the atomic requirement map in `template/README.md` or a new project README; give each row a behavior, code path, test, and evidence label.
 3. Pick one primary user journey, name exclusions, and adapt `template/` without retaining generic placeholder behavior.
 4. Implement deterministic domain behavior and a labeled no-key demo before connecting a model.
@@ -40,6 +40,7 @@ Attempt number / policy source / change made:
 ## Changelog
 
 - **2026-12-14 — Phase 6:** raised the goal to an aspirational leaderboard ambition; added manual-round guidance, six-parameter self-audit, and a read-only source-code similarity scanner with tests.
+- **2026-12-14:** added a brief-only intake protocol with safe defaults and explicit assumption boundaries.
 - **Phase 5:** packaged the standalone skill, evidence-labeled recipes, hardened no-key TypeScript/API template, and initial verification gates.
 
 Run `python scripts/verify-package.py` and `python scripts/test_originality_check.py` from this folder. The goal is aspirational; the available evidence does not establish evaluator weights, scoring causality, or a score guarantee. No external repo source code, README prose, or assets are included.
