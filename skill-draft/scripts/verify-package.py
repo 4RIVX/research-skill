@@ -53,16 +53,22 @@ def main() -> int:
         ROOT / "README.md",
         ROOT / "references" / "definition-of-done.md",
         ROOT / "references" / "evidence-and-caveats.md",
+        ROOT / "references" / "manual-round.md",
+        ROOT / "references" / "self-audit.md",
         ROOT / "template" / ".github" / "workflows" / "ci.yml",
         ROOT / "template" / "SECURITY.md",
         ROOT / "template" / "requirements-to-tests.md",
         ROOT / "scripts" / "pre-submit-gate.py",
+        ROOT / "scripts" / "originality-check.py",
+        ROOT / "scripts" / "test_originality_check.py",
     ]
     frontmatter_ok = (
         skill.startswith("---\nname: promptwars-97\n")
         and "description:" in skill.split("---", 2)[1]
         and "PromptWars" in skill.split("---", 2)[1]
-        and "97.78" in skill.split("---", 2)[1]
+        and "top of the leaderboard" in skill.split("---", 2)[1]
+        and "100 on Alignment" in skill.split("---", 2)[1]
+        and "strong manual round" in skill.split("---", 2)[1]
     )
     no_toys = not (ROOT / "blind-test").exists() and not (ROOT / "dry-run").exists()
     links_ok = markdown_links_are_internal()
@@ -70,6 +76,12 @@ def main() -> int:
     report = {
         "skill_bytes": skill_bytes,
         "frontmatter_valid": frontmatter_ok,
+        "manual_round_guidance_present": (ROOT / "references" / "manual-round.md").is_file(),
+        "six_parameter_self_audit_present": (ROOT / "references" / "self-audit.md").is_file(),
+        "originality_scanner_and_tests_present": (
+            (ROOT / "scripts" / "originality-check.py").is_file()
+            and (ROOT / "scripts" / "test_originality_check.py").is_file()
+        ),
         "parameter_recipe_files": len(recipes),
         "unit_api_test_files": len(unit_test_files),
         "unit_api_test_cases_defined": unit_api_cases,
@@ -84,6 +96,9 @@ def main() -> int:
     passed = (
         skill_bytes <= 6_144
         and frontmatter_ok
+        and report["manual_round_guidance_present"]
+        and report["six_parameter_self_audit_present"]
+        and report["originality_scanner_and_tests_present"]
         and len(recipes) == 6
         and len(unit_test_files) == 5
         and unit_api_cases == 21
