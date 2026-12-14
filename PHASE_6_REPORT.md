@@ -24,7 +24,7 @@ Date: 2026-12-14. All project edits were made in the D: restored checkout. Docke
 - **PASS — Docker setup:** Engine 29.10.1, overlayfs. The D: template was copied into a disposable `mcr.microsoft.com/playwright:v1.66.0-noble` container; `npm ci --ignore-scripts --no-audit --no-fund` installed 283 packages. The production dependency audit found 0 vulnerabilities; the container was then disconnected from the network. After the gates, the temporary container and 3.65 GB Playwright image were removed; the existing GitHub MCP container remains running. C: had 14.57 GiB free and D: 25.40 GiB free afterward; image removal did not return that storage to Windows during this session.
 - **PASS — offline template gates:** lint, client/server typecheck, 21/21 unit/API tests, coverage (96.35% statements, 87.15% branches, 95.83% functions, 97.75% lines), production build (2.40 kB JS and 2.03 kB CSS before gzip), and one Chromium/Playwright axe scenario passed with zero violations.
 - **PASS — user-level install:** copied the D: skill to `C:\Users\Dell\.junie\skills\promptwars-97`, reran the installed package verifier, matched the installed/source `SKILL.md` SHA-256, and reloaded the updated files through Junie's skill reader. The skill is available to this session's skill loader; the interactive `/skills` screen itself was not opened, so a UI listing/screenshot is **NOT VERIFIED**.
-- Git checks/commit/push to `main`: **PENDING**.
+- **PASS — Git publication:** the Phase 6 files were committed and pushed from the D: checkout to `origin/main`; a post-push fetch confirmed local `main` and `origin/main` matched.
 
 ## Remaining gaps
 
