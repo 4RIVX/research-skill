@@ -45,7 +45,7 @@ Validation used two newly created containers, `pw-phase7-validation-node-2026121
 | Unit/API tests and coverage | **PASS** — 24/24 tests; 96.66% statements, 86.82% branches, 96.42% functions, 97.94% lines; all configured 80% thresholds met. |
 | Production build | **PASS** — Vite client and server TypeScript build; client JS 2.53 kB (1.18 kB gzip). |
 | Playwright + axe | **PASS** — 1/1 no-key primary-flow browser scenario; zero axe violations. |
-| Python tests | **PASS** — 17/17, including parser arithmetic, wiring negative cases, proxy inventory, post-deploy checker, originality scanner, repo metrics, and CQ audit. |
+| Python tests | **PASS** — 19/19 in the independent verification rerun, including parser arithmetic, wiring negative cases, proxy inventory, post-deploy checker, originality scanner, repo metrics, and CQ audit. |
 | Package verifier | **PASS** — passed on D: source and the installed user-level copy; normalized `SKILL.md` is 6,533 bytes in Linux (6,591 bytes on Windows, within 6,656), six recipes, 24 unit/API cases, one axe scenario, all 24 references linked, required files/internal links and lockfile checks passed. |
 | User-level installation | **PASS** — mirrored to `C:\Users\Dell\.junie\skills\promptwars-97`; Junie's skill reader loaded the updated file tree and `SKILL.md`. The interactive picker was not separately opened or captured. |
 | Template wiring check | **PASS** — `/api/answer` referenced by `src/main.ts`, Google provider found in `src/assistant.ts`, no facade warning. |
@@ -54,6 +54,14 @@ Validation used two newly created containers, `pw-phase7-validation-node-2026121
 | Research data verifier | **PASS** — 83 unique repository rows with 17 fields, no duplicates/malformed rows; 31 Challenge 6 records; 10 leaderboard entries with no duplicate names; required files present. `data/user_supplied_repos.txt` is empty (0 bytes). |
 | Pre-submit gate | **PASS, local-only** — starter has one visible local branch, no working-tree secret-pattern matches, and required evidence files; public GitHub visibility/size/branches and Git-history scanning were **NOT_RUN** because the starter is nested, not a standalone submission repo. |
 | Live deployment checker | **NOT RUN against a public URL** — no authorized deployment URL was supplied; its local HTTP behavior is unit-tested. |
+
+### Independent verification rerun — 2026-12-19
+
+- Rechecked the committed `main` checkout (`51b8d06`) with fresh containers `pw-phase7-verify-node-20261219` and `pw-phase7-verify-python-20261219`; Docker Engine was 29.10.2. The D: bind mount was unavailable in the new container, so only the skill/template and validation inputs were copied into the disposable containers; the checkout itself was not modified by the test runs. Both temporary containers were removed after validation; pre-existing containers, images, and WSL data were left untouched.
+- The Node container used network for `npm ci --ignore-scripts` (283 packages) and `npm audit --omit=dev --audit-level=high` (zero production vulnerabilities), then was disconnected before lint, type-check, tests/coverage, build, and Playwright/axe. The Python container had `--network none`.
+- Rerun results: lint/type-check/build passed; 24/24 unit/API tests passed with 96.66% statements, 86.82% branches, 96.42% functions, and 97.94% lines; Playwright/axe passed 1/1 with zero violations; Python regressions passed 19/19. Source and installed package verifiers passed; the report parser reproduced 69.75 across 21 criteria; the research validator confirmed 83 repo rows, 31 Challenge 6 records, and 10 unique top-ten rows; wiring, proxy, metrics, and CQ inventories completed successfully.
+- The local-only pre-submit gate passed for the nested template: one local `main` branch, no working-tree secret-pattern matches, and required evidence files present. Public GitHub visibility/size/branch checks, Git-history scanning, and a public deployment check remain **NOT_RUN**; no authorized public URL was supplied.
+- Compared SHA-256 for `SKILL.md`, `README.md`, `AGENTS.md`, the judge/manual references, the package verifier, and the template manifest between D: source and the installed user-level copy; all seven matched. The skill loader had already read the installed file tree in this session; the interactive picker was not opened.
 
 ## Open work and limits
 
