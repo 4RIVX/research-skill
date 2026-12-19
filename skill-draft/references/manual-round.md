@@ -20,6 +20,24 @@ The account-page facts are a fresh observation, not a reusable rule for every ev
 4. Smoke-test the primary path, one invalid input, one provider failure/fallback, responsive layout, keyboard access, and source/freshness labels. Inspect browser console/network errors and verify there is no leaked secret.
 5. Check HTTPS, deployed commit, API health, error behavior, headers/CSP, mobile layout, and that all linked assets load. Re-run the smoke checks after the final deployment and record date/commit.
 
+### Production availability hardening
+
+- **STANDARD:** Set every required production environment variable in the host's secret/config store. Keep model keys server-side; production must fail closed if a required provider key is absent. Never enable the local no-key demo flag on the public deployment.
+- **STANDARD:** Expose a minimal, non-sensitive health endpoint and check both the page and health route. Review cold starts, host sleep/quotas, and logs; configure a warm instance or health ping only if the host permits it and doing so does not create deceptive traffic or unexpected cost.
+- **STANDARD:** Keep a second deployment path/host ready as a recovery backup. Deploy the same reviewed commit and verify it before relying on it; don't submit an unverified backup URL.
+- **INFERRED conservative operating rule:** collect three passing signed-out checks at distinct times/days before using a URL in a submission. Repeated samples in one script run do not count as separate-day evidence. Retain timestamp, URL, commit, status, and health result.
+- **STANDARD:** After submission, check the public URL daily until results are announced, and recheck after host/dependency changes. Avoid sending any credentials or personal data in health requests.
+
+Use `python scripts/post-deploy-check.py <url> --samples 2` for bounded GET/status/timing/header checks. It is not a mobile/private-browser test, does not validate provider credentials, and cannot establish multi-day uptime. Manually check the URL in a signed-out private session and on a phone.
+
+### Outage incident checklist
+
+1. Record when the failure began, current URL, host status, deployed commit, and safe error text; do not paste secret values into logs or reports.
+2. Check host health/logs, DNS/TLS, health endpoint, environment-variable *presence* (not values), provider status/quota, and whether a deployment or free-tier sleep caused the outage.
+3. If safe, roll back to the last verified commit or switch to the already-tested backup. Preserve the same truthful demo/AI labels; never replace the failed model with undisclosed canned output.
+4. Re-run signed-out page/API, mobile, accessibility, and security checks; update the user and submission materials with the actual recovered URL/commit.
+5. If the official submission window is affected, ask the user to decide whether to update the platform entry. The agent must not submit or edit it.
+
 ### Post-deploy checklist
 
 - [ ] Public URL loads without sign-in and the URL is the one submitted.
@@ -61,6 +79,8 @@ No official duration limit was visible in the reviewed Challenge 6 form. **INFER
 - Record the deployed build at a readable desktop resolution, then briefly show a narrow/mobile viewport if it matters. Use a visible cursor and readable zoom; narrate actions and wait for each result.
 - Make one honest continuous walk-through or clearly disclose edits. Do not fake live data, hide failures, or show a different build from the submitted URL.
 - Add captions (human-reviewed subtitles or a corrected caption file), check names/numbers/timing, and ensure the video remains playable without sound. Verify the chosen unlisted/Drive permissions from a signed-out view.
+- For a reproducible capture, add a Playwright scenario with a fixed demo input and deterministic expected result; use Playwright's `recordVideo` context option or a screen recorder while the scenario is replayed. Keep the script and capture tied to the deployed commit, then review the video manually before publishing.
+- Optional voice-over and assembly may use free tools, but confirm current license/redistribution terms. Use only music with a license that permits the intended public upload; attribution alone does not grant music rights. Silence is preferable to uncertain licensing.
 
 ## LinkedIn post template
 

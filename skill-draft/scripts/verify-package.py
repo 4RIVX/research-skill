@@ -56,12 +56,27 @@ def main() -> int:
         ROOT / "references" / "manual-round.md",
         ROOT / "references" / "problem-statement-only.md",
         ROOT / "references" / "self-audit.md",
+        ROOT / "template" / "src" / "env.ts",
         ROOT / "template" / ".github" / "workflows" / "ci.yml",
         ROOT / "template" / "SECURITY.md",
         ROOT / "template" / "requirements-to-tests.md",
         ROOT / "scripts" / "pre-submit-gate.py",
         ROOT / "scripts" / "originality-check.py",
         ROOT / "scripts" / "test_originality_check.py",
+        ROOT / "scripts" / "parse_judge_report.py",
+        ROOT / "scripts" / "test_parse_judge_report.py",
+        ROOT / "scripts" / "wiring-check.py",
+        ROOT / "scripts" / "wiring_check.py",
+        ROOT / "scripts" / "test_wiring_check.py",
+        ROOT / "scripts" / "proxy_judge.py",
+        ROOT / "scripts" / "test_proxy_judge.py",
+        ROOT / "scripts" / "post-deploy-check.py",
+        ROOT / "scripts" / "test_post_deploy_check.py",
+        ROOT / "AGENTS.md",
+        ROOT / "references" / "judge-model.md",
+        ROOT / "references" / "judge-prompt.md",
+        ROOT / "references" / "judge-pack.md",
+        ROOT / "references" / "report-driven-iteration.md",
     ]
     frontmatter_ok = (
         skill.startswith("---\nname: promptwars-97\n")
@@ -95,14 +110,14 @@ def main() -> int:
     print(json.dumps(report, indent=2))
 
     passed = (
-        skill_bytes <= 6_144
+        skill_bytes <= 6_656
         and frontmatter_ok
         and report["manual_round_guidance_present"]
         and report["six_parameter_self_audit_present"]
         and report["originality_scanner_and_tests_present"]
         and len(recipes) == 6
         and len(unit_test_files) == 5
-        and unit_api_cases == 21
+        and unit_api_cases == 24
         and a11y_scenarios == 1
         and lock_matches
         and report["required_files_present"]

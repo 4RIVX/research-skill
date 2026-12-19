@@ -8,6 +8,7 @@ import {
 export type AnswerProvider = (question: string, signal: AbortSignal) => Promise<string>;
 
 const DEMO_ANSWER = "Demo mode: adapt this deterministic response to the active brief and its verified facts.";
+const FALLBACK_ANSWER = "The AI service is temporarily unavailable. No AI-generated answer was produced; please retry when the service is available.";
 const GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
 const PROVIDER_TIMEOUT_MS = 8_000;
 const MAX_PROVIDER_RESPONSE_BYTES = 64_000;
@@ -77,6 +78,10 @@ function demoResponse(): AnswerResponse {
   return AnswerResponseSchema.parse({ answer: DEMO_ANSWER, source: "demo" });
 }
 
+function fallbackResponse(): AnswerResponse {
+  return AnswerResponseSchema.parse({ answer: FALLBACK_ANSWER, source: "fallback" });
+}
+
 export async function answerQuestion(
   question: string,
   provider: AnswerProvider | null,
@@ -88,6 +93,6 @@ export async function answerQuestion(
     );
     return AnswerResponseSchema.parse({ answer, source: "gemini" });
   } catch {
-    return demoResponse();
+    return fallbackResponse();
   }
 }

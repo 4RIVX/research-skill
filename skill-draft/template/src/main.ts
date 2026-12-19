@@ -9,7 +9,7 @@ function parseAnswer(value: unknown): AnswerResponse | null {
     typeof candidate.answer !== "string" ||
     candidate.answer.trim().length === 0 ||
     candidate.answer.length > 2_000 ||
-    (candidate.source !== "gemini" && candidate.source !== "demo")
+    (candidate.source !== "gemini" && candidate.source !== "demo" && candidate.source !== "fallback")
   ) {
     return null;
   }
@@ -74,7 +74,11 @@ async function submitQuestion(text: string, ui: UiElements): Promise<void> {
       return;
     }
     ui.result.textContent = answer.answer;
-    ui.mode.textContent = answer.source === "demo" ? "Demo mode — sample logic, not live data." : "Gemini response — verify against the active brief.";
+    ui.mode.textContent = answer.source === "demo"
+      ? "Local development demo — sample logic, not live data."
+      : answer.source === "fallback"
+        ? "Fallback notice — the AI service did not produce an answer."
+        : "Gemini response — verify against the active brief.";
   } catch {
     ui.error.textContent = "Network error. Check your connection and try again.";
     ui.error.hidden = false;

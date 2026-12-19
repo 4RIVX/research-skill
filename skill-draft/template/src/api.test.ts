@@ -58,7 +58,8 @@ describe("POST /api/answer", () => {
     const response = await request(createApp({ provider: async () => { throw new Error("private upstream detail"); } }))
       .post("/api/answer").send({ question: "Question" });
     expect(response.status).toBe(200);
-    expect(response.body.source).toBe("demo");
+    expect(response.body.source).toBe("fallback");
+    expect(response.body.answer).toContain("No AI-generated answer was produced");
     expect(JSON.stringify(response.body)).not.toContain("private upstream detail");
   });
 

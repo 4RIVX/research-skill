@@ -33,6 +33,22 @@ describe("browser flow", () => {
     expect(fetcher).not.toHaveBeenCalled();
   });
 
+  it("sends the primary user flow to the server API and renders its model result", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
+      new Response(JSON.stringify({ answer: "Provider result", source: "gemini" }), { status: 200 }),
+    );
+    const ui = mount(fetcher);
+    ui.question.value = "How can I map this brief?";
+    ui.form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    await vi.waitFor(() => expect(ui.result.textContent).toBe("Provider result"));
+    expect(fetcher).toHaveBeenCalledWith("/api/answer", expect.objectContaining({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: "How can I map this brief?" }),
+    }));
+    expect(document.querySelector("#mode")?.textContent).toContain("Gemini response");
+  });
+
   it("renders provider text as text, never as HTML", async () => {
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
       new Response(JSON.stringify({ answer: "<img src=x onerror=alert(1)>", source: "gemini" }), { status: 200 }),

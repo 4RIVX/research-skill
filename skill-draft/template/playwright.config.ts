@@ -8,6 +8,7 @@ export default defineConfig({
       command: "npm run dev:api",
       url: "http://127.0.0.1:4174/api/health",
       reuseExistingServer: !process.env.CI,
+      env: { ...process.env, NODE_ENV: "test", PROMPTWARS_DEMO_MODE: "true" },
     },
     {
       command: "npm run dev:web",

@@ -15,12 +15,13 @@ Include every requirement. Explain omissions and assumptions; do not imply an un
 
 ```sh
 npm ci
+# Copy .env.example to .env for the explicit local-only no-key demo.
 npm run dev:api
 # In a second terminal:
 npm run dev:web
 ```
 
-Copy `.env.example` to `.env` only if a server-side Gemini key is needed; `dotenv` loads it in the API process. Leave it blank for the no-key demo. Never expose the key to browser code.
+Copy `.env.example` to `.env` for local development. Its `PROMPTWARS_DEMO_MODE=true` flag enables only the clearly labeled local demo; production requires a server-side `GEMINI_API_KEY` and must not enable demo mode. The primary browser journey posts to `/api/answer`, and the server calls Gemini when configured. Provider errors return a clearly labeled notice rather than canned text presented as AI. Never expose the key to browser code.
 
 ## Architecture, data, and limitations
 

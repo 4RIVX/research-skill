@@ -9,7 +9,7 @@ export default defineConfig({
     include: ["src/**/*.test.ts"],
     coverage: {
       provider: "v8",
-      include: ["src/assistant.ts", "src/app.ts", "src/main.ts", "src/rate-limit.ts", "src/schemas.ts"],
+      include: ["src/assistant.ts", "src/app.ts", "src/env.ts", "src/main.ts", "src/rate-limit.ts", "src/schemas.ts"],
       exclude: ["src/**/*.test.ts"],
       reporter: ["text", "lcov"],
       thresholds: { lines: 80, functions: 80, branches: 80, statements: 80 },

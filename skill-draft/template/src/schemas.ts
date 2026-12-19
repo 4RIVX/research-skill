@@ -8,7 +8,19 @@ export const AnswerTextSchema = z.string().trim().min(1).max(2_000);
 
 export const AnswerResponseSchema = z.strictObject({
   answer: AnswerTextSchema,
-  source: z.enum(["gemini", "demo"]),
+  source: z.enum(["gemini", "demo", "fallback"]),
+});
+
+const OptionalApiKeySchema = z.preprocess(
+  (value: unknown) => typeof value === "string" && value.trim() === "" ? undefined : value,
+  z.string().trim().min(1).optional(),
+);
+
+export const ServerEnvironmentSchema = z.object({
+  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  PORT: z.coerce.number().int().min(1).max(65_535).default(4174),
+  GEMINI_API_KEY: OptionalApiKeySchema,
+  PROMPTWARS_DEMO_MODE: z.enum(["true", "false"]).default("false"),
 });
 
 export const GeminiResponseSchema = z.object({
