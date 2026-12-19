@@ -23,13 +23,13 @@
 
 ## Verification
 
-All template and script validation ran in fresh Docker containers. The Playwright verification container had network access only for dependency install/audit and was disconnected afterward; the fresh Python test container used `--network none`. No target third-party repository code was run, no Hack2skill submission was made, and no new screenshots were captured.
+All template and script validation ran in the fresh Docker containers. Docker inspection showed no connected network on the Playwright container; `npm ci --ignore-scripts` succeeded from available package cache, and the Python test container used `--network none`. The `npm audit` request returned `EAI_AGAIN registry.npmjs.org`, so audit status is unknown/NOT_RUN. No target third-party repository code was run, no Hack2skill submission was made, and no new screenshots were captured.
 
 | Check | Result |
 |---|---|
 | Docker Engine | **PASS** — Engine 29.10.2 responsive; used the two `pw-phase7-*fresh*` containers created today, not the GitHub MCP container or old WSL data. |
 | `npm ci --ignore-scripts --no-audit --no-fund` | **PASS** — 283 packages installed in the fresh Playwright container. |
-| `npm audit --omit=dev --audit-level=high` | **PASS** — 0 production vulnerabilities (network available for this check). |
+| `npm audit --omit=dev --audit-level=high` | **NOT_RUN** — registry DNS failed (`EAI_AGAIN registry.npmjs.org`); no vulnerability count is claimed. |
 | ESLint | **PASS** — `npm run lint`. |
 | TypeScript | **PASS** — client and server `npm run typecheck`. |
 | Unit/API tests and coverage | **PASS** — 24/24 tests; 96.65% statements, 86.82% branches, 96.42% functions, 97.93% lines; all configured 80% thresholds met. |
@@ -46,4 +46,4 @@ All template and script validation ran in fresh Docker containers. The Playwrigh
 - Priority 2: read the empty supplied repo file, find identity-qualified public Challenge 6 repositories using public sources, inspect code and manual-round evidence, write the Challenge 6 brief analysis, and add original reference chapters inspired by the friend-skill filenames. The seven unqualified top-ten identities remain unresolved; do not guess.
 - Priority 3: complete package map/README/changelog and verifier coverage, reinstall the final skill to the user-level folder, verify discovery through Junie's skill loader, finalize this report, and commit/push.
 - No upcoming/new event brief, user-authorized production host, production API key, or recording was supplied. The current Challenge 6 example brief is captured, but challenge-specific deployment/video artifacts were not created; the post-deploy procedure and incident guidance are ready for a future authorized deployment.
-- Public weights, regular-event criteria, attempt-selection policy, manual scoring, and score causality remain UNKNOWN or FIT. No score guarantee is made.
+- Dependency-audit status remains UNKNOWN because the registry endpoint was unavailable from the offline container. Public weights, regular-event criteria, attempt-selection policy, manual scoring, and score causality remain UNKNOWN or FIT. No score guarantee is made.
