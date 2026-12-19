@@ -10,6 +10,7 @@
 - Added `skill-draft/references/judge-model.md`: all 21 named criteria, scores, best-fit parameter grouping, criterion-specific actions, three legal-only criteria, six weights and the 69.75 calculation, recorded strengths/weaknesses, the one-case 2/10 authenticity cap, and 9/10 versus 10/10 caveats.
 - Report facts are labeled VERIFIED from the supplied artifact; criterion mappings and score effects are INFERRED/UNKNOWN; the 14-row fitted weights remain FIT (0.32/0.24/0.17/0.11/0.08/0.08; fit error 0.06, held-out error 0.24). The Exclusive Edition is excluded from repository studies and the weights are not assumed for regular events.
 - Saved the user-supplied repo list as an empty `data/user_supplied_repos.txt`; no repo links were supplied.
+- Refreshed the logged-in Challenge 6 page read-only and recorded `evidence/rubric/challenge6-current-2026-12-19.md` without screenshots. The exact brief and GenAI/video/top-400 notices were visible; current form fields and attempt selection were not. The earlier Dec. 12 form capture remains explicitly historical.
 
 ### Implementation
 
@@ -44,5 +45,5 @@ All template and script validation ran in fresh Docker containers. The Playwrigh
 
 - Priority 2: read the empty supplied repo file, find identity-qualified public Challenge 6 repositories using public sources, inspect code and manual-round evidence, write the Challenge 6 brief analysis, and add original reference chapters inspired by the friend-skill filenames. The seven unqualified top-ten identities remain unresolved; do not guess.
 - Priority 3: complete package map/README/changelog and verifier coverage, reinstall the final skill to the user-level folder, verify discovery through Junie's skill loader, finalize this report, and commit/push.
-- No current event brief, approved live host, production API key, or recording was supplied; deployment and manual-round artifacts cannot honestly be completed without authorization/access. The post-deploy procedure and incident guidance are prepared.
+- No upcoming/new event brief, user-authorized production host, production API key, or recording was supplied. The current Challenge 6 example brief is captured, but challenge-specific deployment/video artifacts were not created; the post-deploy procedure and incident guidance are ready for a future authorized deployment.
 - Public weights, regular-event criteria, attempt-selection policy, manual scoring, and score causality remain UNKNOWN or FIT. No score guarantee is made.
