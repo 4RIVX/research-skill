@@ -1,6 +1,6 @@
 # Starting from only a problem statement
 
-Use this protocol when the challenge brief is the only user-provided input. The brief is sufficient to begin building; missing event details are tracked, not treated as a reason to stall.
+Use this protocol when the exact challenge statement is the only user-provided input. A Hack2skill link is helpful but optional. The brief is sufficient to begin building; missing event details are tracked, not treated as a reason to stall. For concrete first-repo commands, use [the fresh-project runbook](new-project-start.md).
 
 ## Intake
 

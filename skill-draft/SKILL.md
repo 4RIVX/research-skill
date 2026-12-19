@@ -11,11 +11,11 @@ Evidence tags: `VERIFIED`/`OBSERVED` (what was directly checked), `CLAIMED` (REA
 
 ## Fixed workflow
 
-0. **Input:** only the Hack2skill link + exact brief. Read rules read-only; use only the user's logged-in browser. Freeze text, URL, date, and unknowns in `BRIEF.md`; if inaccessible, ask only for the brief. Never submit/join/edit. **Done:** cited brief; unknowns labeled.
+0. **Input:** the exact problem statement alone is enough; a Hack2skill link is optional. Save the brief in `BRIEF.md`, check public rules read-only when possible, and label missing facts `UNKNOWN`. **Done:** brief and evidence limits recorded.
 1. **Rules:** capture criteria, fields, deadlines, attempts, limits, and manual/video rules; never transfer old-event rules. **Done:** facts separated from assumptions in `BRIEF.md`.
 2. **Map:** atomic requirement → user outcome/UI → data/provenance → code → demo → acceptance test/proof. **Done:** every row has verification or a blocker.
 3. **Scope:** one persona and smallest complete journey; list exclusions; separate domain/UI/API/provider. **Done:** one end-to-end plan.
-4. **Adapt `template/`:** replace generic routes, demo, docs, and tests; keep strict types, server secrets/env validation, schemas, headers, limits, and safe errors. **Done:** no placeholder passes as a feature.
+4. **Scaffold:** from this installed skill, run `scripts/scaffold.py --target .` first as a dry run, then with `--apply`; it never overwrites existing files. Adapt the starter's routes, demo, docs, and tests. **Done:** conflicts reviewed; no placeholder passes as a feature.
 5. **Build:** deterministic domain truth first. If AI is required, primary UI→API→real server model; demo only in local dev/tests, production requires key, provider failure says no AI answer. **Done:** traceable real flow and honest labels.
 6. **Recipes:** use all six parameter/service recipes; implement or justify each checklist item. **Done:** evidence for each applicable requirement.
 7. **Manual round:** deploy only with authorization; follow deployment, uptime, descriptions, video, LinkedIn, backup, incident, and originality guidance. **Done:** verified artifact or explicit blocker.
@@ -49,7 +49,7 @@ Before delivery, tick the definition-of-done and self-audit checklists. Avoid co
 
 ## Reference map
 
-- Intake/planning: [problem-statement-only](references/problem-statement-only.md), [brief-to-plan](references/brief-to-plan.md), [product framing](references/product.md), [evidence limits](references/evidence-and-caveats.md).
+- Fresh repo and intake: [new-project start](references/new-project-start.md), [problem-statement-only](references/problem-statement-only.md), [brief-to-plan](references/brief-to-plan.md), [product framing](references/product.md), [evidence limits](references/evidence-and-caveats.md).
 - Design/implementation: [design](references/design.md), [build standard](references/build-standard.md), [code craft](references/code-craft.md), [definition of done](references/definition-of-done.md), [self-audit](references/self-audit.md).
 - Judge: [judge model](references/judge-model.md), [self-review prompt](references/judge-prompt.md), [local judge pack](references/judge-pack.md), [report-driven iteration](references/report-driven-iteration.md).
 - Parameter recipes: [alignment](references/recipes-alignment.md), [security](references/recipes-security.md), [efficiency](references/recipes-efficiency.md), [testing](references/recipes-testing.md), [accessibility](references/recipes-accessibility.md), [Google services](references/recipes-google-services.md).
