@@ -5,9 +5,9 @@ description: Use when given a PromptWars problem statement to build a focused re
 
 # PromptWars 97 skill
 
-Ambition: top leaderboard, 100 on five parameters, Code Quality as high as allowed, and a strong manual round—not a score promise. Reuse practices, never code, prose, prompts, or assets.
+Aspirational goal only; no score guarantee.
 
-Tags: `OBSERVED` (source, not runtime proof), `CLAIMED` (README/post), `STANDARD`, `INFERRED`, `UNKNOWN`. Recurring practices remain `MUST`; score effects are unknown. Sources/limits: `references/evidence-and-caveats.md`.
+Evidence tags: `VERIFIED`/`OBSERVED` (what was directly checked), `CLAIMED` (README/post), `FIT` (small-sample estimate), `INFERRED`, `HYPOTHESIS`, `STANDARD`, `UNKNOWN`. Cite the source; no score cause is assumed. Limits: `references/evidence-and-caveats.md`.
 
 ## Fixed workflow
 
@@ -46,5 +46,14 @@ More code/tests or a specific cache/split pattern have no proven score effect. B
 ## Submission definition
 
 Before delivery, tick the definition-of-done and self-audit checklists. Avoid copied material, unsupported claims, client keys, unbounded input, raw model HTML/errors, fake live data, color-only status, and unmeasured optimization.
+
+## Reference map
+
+- Intake/planning: [problem-statement-only](references/problem-statement-only.md), [brief-to-plan](references/brief-to-plan.md), [product framing](references/product.md), [evidence limits](references/evidence-and-caveats.md).
+- Design/implementation: [design](references/design.md), [build standard](references/build-standard.md), [code craft](references/code-craft.md), [definition of done](references/definition-of-done.md), [self-audit](references/self-audit.md).
+- Judge: [judge model](references/judge-model.md), [self-review prompt](references/judge-prompt.md), [local judge pack](references/judge-pack.md), [report-driven iteration](references/report-driven-iteration.md).
+- Parameter recipes: [alignment](references/recipes-alignment.md), [security](references/recipes-security.md), [efficiency](references/recipes-efficiency.md), [testing](references/recipes-testing.md), [accessibility](references/recipes-accessibility.md), [Google services](references/recipes-google-services.md).
+- Manual/submission: [manual round and deployment](references/manual-round.md), [submission and video](references/submission-and-video.md), [originality and safety](references/originality-and-safety.md).
+- Challenge 6 case study: [brief analysis](references/challenge6-brief-analysis.md), [leaderboard study](references/leaderboard-study.md).
 
 Use only this folder's `references/`, `scripts/`, and `template/`. Repo observations do not prove evaluator behavior or score causality. Follow `AGENTS.md`; the user's current instructions override this skill when they conflict.

@@ -77,6 +77,19 @@ def main() -> int:
         ROOT / "references" / "judge-prompt.md",
         ROOT / "references" / "judge-pack.md",
         ROOT / "references" / "report-driven-iteration.md",
+        ROOT / "references" / "brief-to-plan.md",
+        ROOT / "references" / "product.md",
+        ROOT / "references" / "design.md",
+        ROOT / "references" / "build-standard.md",
+        ROOT / "references" / "code-craft.md",
+        ROOT / "references" / "submission-and-video.md",
+        ROOT / "references" / "originality-and-safety.md",
+        ROOT / "references" / "leaderboard-study.md",
+        ROOT / "references" / "challenge6-brief-analysis.md",
+        ROOT / "scripts" / "repo_metrics.py",
+        ROOT / "scripts" / "test_repo_metrics.py",
+        ROOT / "scripts" / "cq_audit.py",
+        ROOT / "scripts" / "test_cq_audit.py",
     ]
     frontmatter_ok = (
         skill.startswith("---\nname: promptwars-97\n")
@@ -88,6 +101,11 @@ def main() -> int:
     )
     no_toys = not (ROOT / "blind-test").exists() and not (ROOT / "dry-run").exists()
     links_ok = markdown_links_are_internal()
+    reference_files = sorted((ROOT / "references").glob("*.md"))
+    missing_skill_reference_links = [
+        str(path.relative_to(ROOT)) for path in reference_files
+        if f"references/{path.name}" not in skill
+    ]
 
     report = {
         "skill_bytes": skill_bytes,
@@ -105,6 +123,8 @@ def main() -> int:
         "package_lock_matches_manifest": lock_matches,
         "required_files_present": all(path.is_file() for path in required_files),
         "relative_markdown_links_internal": links_ok,
+        "reference_files": len(reference_files),
+        "reference_files_not_linked_from_skill": missing_skill_reference_links,
         "blind_test_and_dry_run_absent": no_toys,
     }
     print(json.dumps(report, indent=2))
@@ -122,6 +142,7 @@ def main() -> int:
         and lock_matches
         and report["required_files_present"]
         and links_ok
+        and not missing_skill_reference_links
         and no_toys
     )
     return 0 if passed else 1

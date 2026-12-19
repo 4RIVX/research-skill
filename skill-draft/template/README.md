@@ -1,6 +1,6 @@
 # <Project> — <PromptWars challenge>
 
-<One sentence naming the user, challenge, and outcome.> The included demo is deterministic and works without an API key; label any sample, estimated, or live values.
+<One sentence naming the user, challenge, and outcome.> A deterministic no-key demo is available only in local development/tests; label sample, estimated, stale, and live values.
 
 ## Brief-to-code evidence map
 

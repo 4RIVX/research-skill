@@ -12,7 +12,7 @@ Use this protocol when the challenge brief is the only user-provided input. The 
 ## Safe defaults when details are missing
 
 - Prefer a familiar, small stack and a single end-to-end flow; record why it was chosen and keep decisions reversible.
-- Keep domain decisions deterministic and testable. Use a model only for a bounded, clearly labeled assistive function; provide a no-key path and validate its output.
+- Keep domain decisions deterministic and testable. If the brief requires GenAI, wire the primary UI flow to a real server-side model in production; keep the no-key demo local/test-only and validate all model output.
 - Use synthetic demo data only when clearly labeled. Do not imply it is live, sourced, or representative.
 - Do not deploy, publish, spend money, use credentials, contact people, or submit/register for an event unless the user explicitly authorizes that action.
 - Treat scoring weights, evaluator behavior, attempt-selection policy, and unavailable rules as `UNKNOWN`. Never infer a score from repository patterns.

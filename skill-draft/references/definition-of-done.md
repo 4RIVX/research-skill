@@ -9,7 +9,7 @@
 
 ## Product and five parameters
 
-- [ ] One complete primary flow works with no API key; calculations/decisions are deterministic and separate from AI/UI.
+- [ ] A deterministic, clearly labeled no-key demo works in local development/tests; if GenAI is required, the production primary flow calls the real server-side model. Calculations/decisions remain separate from AI/UI.
 - [ ] Inputs, payloads, provider responses, errors, timeouts, retries, rate limits, and output sizes are bounded and tested.
 - [ ] Security headers/CSP match actual assets; secrets are server-only; `SECURITY.md`, `.env.example`, and safe errors are present.
 - [ ] Production build and dependency/bundle behavior were measured; any cache exposes freshness and avoids private data.

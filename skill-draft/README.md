@@ -1,19 +1,19 @@
 # PromptWars 97 skill
 
-Standalone skill package for turning a PromptWars problem statement into a small, evidence-mapped project and a clear manual-round presentation. Start with `SKILL.md`; references, scripts, and template are contained in this folder.
+Standalone skill package for starting from only a PromptWars link and exact problem statement, then building/verifying an original project and preparing the submission pack. Start with `SKILL.md`; all references, scripts, and the starter template are in this folder.
 
 ## Install for every project
 
-Copy the contents of this folder so `SKILL.md` is at `%USERPROFILE%\.junie\skills\promptwars-97\SKILL.md` on Windows (or `~/.junie/skills/promptwars-97/SKILL.md` on macOS/Linux). Keep the directory name `promptwars-97`, matching the frontmatter `name`. In Junie CLI, use `/skills` to inspect discovered/enabled skills; the interactive listing is the final discovery check.
+Place this folder at `%USERPROFILE%\.junie\skills\promptwars-97\` on Windows (or `~/.junie/skills/promptwars-97/` on macOS/Linux), replacing only the old `promptwars-97` folder. Keep `SKILL.md` directly inside it and preserve the matching frontmatter/folder name. Use Junie's skill reader or `/skills` to verify discovery; do not delete neighboring skills or configuration files.
 
 ## Start from a problem statement
 
-1. Start with the exact problem statement; it is enough to proceed. Follow `references/problem-statement-only.md` to record the brief, check official public rules when accessible, and label unavailable rules and assumptions instead of guessing.
-2. Fill the atomic requirement map in `template/README.md` or a new project README; give each row a behavior, code path, test, and evidence label.
-3. Pick one primary user journey, name exclusions, and adapt `template/` without retaining generic placeholder behavior.
-4. Implement deterministic domain behavior and a labeled no-key demo before connecting a model.
-5. Apply `references/recipes-*.md`, then `references/manual-round.md`; tick `references/self-audit.md` and `references/definition-of-done.md`.
-6. Run package checks and the project gates in secret-free Docker; record actual results, commit, and date.
+1. Provide the Hack2skill link and exact brief. The skill freezes the brief/rules read-only; it asks only if the brief itself is inaccessible or a real blocker needs your decision.
+2. Fill the atomic requirement map in `template/README.md` or a new README; each row needs behavior, code path, data evidence, and test.
+3. Pick one primary journey, list exclusions, adapt `template/`, and ensure the UI/API/provider are actually wired.
+4. If the brief requires GenAI, connect the primary flow to a real server-side model. The explicit no-key demo is for local development/tests only; production requires the configured key.
+5. Apply the six parameter/service recipes and manual-round guide; tick the self-audit and definition-of-done checklists.
+6. Run package and project gates in secret-free Docker, then prepare the repo, deployed URL, demo video, two descriptions, and original LinkedIn draft. Never submit to Hack2skill.
 
 ## Decision log template
 
@@ -33,14 +33,15 @@ Attempt number / policy source / change made:
 
 ## Package map
 
-- `references/`: parameter recipes, manual-round recipe, evidence boundaries, audit, and definition of done.
-- `template/`: runnable TypeScript/API starter with no-key behavior and quality gates.
-- `scripts/`: package verifier, original-code similarity scanner, its tests, and static GitHub submission preflight; none executes a compared project.
+- `references/`: six parameter recipes, Challenge 6 case study, judge/report model, brief-to-plan, design/code craft, manual/video, safety and evidence guidance.
+- `template/`: TypeScript/API starter with a server model path, local-only no-key demo, tests, CI and README requirement map.
+- `scripts/`: package verifier, report parser, static wiring/proxy/deployment/metrics/CQ inventories, originality scanner, and tests; none executes a compared project.
 
 ## Changelog
 
 - **2026-12-14 — Phase 6:** raised the goal to an aspirational leaderboard ambition; added manual-round guidance, six-parameter self-audit, and a read-only source-code similarity scanner with tests.
 - **2026-12-14:** added a brief-only intake protocol with safe defaults and explicit assumption boundaries.
+- **2026-12-19 — Phase 7:** added the evidence-bounded 21-criterion judge model, report parser, AI-wiring guard, non-scoring proxy inventory, deployment smoke check, Challenge 6 case study, and original planning/product/design/code/manual-round guides; restricted no-key mode to local development/tests.
 - **Phase 5:** packaged the standalone skill, evidence-labeled recipes, hardened no-key TypeScript/API template, and initial verification gates.
 
-Run `python scripts/verify-package.py` and `python scripts/test_originality_check.py` from this folder. The goal is aspirational; the available evidence does not establish evaluator weights, scoring causality, or a score guarantee. No external repo source code, README prose, or assets are included.
+Run `python scripts/verify-package.py` and each `python scripts/test_*.py` from this folder. The goal is aspirational; current evaluator weights, scoring causality, and a score guarantee are unknown. No external repo source code, README prose, or assets are included.

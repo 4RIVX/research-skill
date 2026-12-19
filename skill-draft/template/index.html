@@ -11,13 +11,16 @@
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <span class="brand">PromptWars project starter</span>
-      <span id="mode" class="mode" role="status">Demo mode — no API key configured.</span>
+      <span id="mode" class="mode" role="status">Ready — submit a question to begin.</span>
     </header>
     <main id="main" tabindex="-1">
       <section aria-labelledby="page-title" class="hero">
         <p class="eyebrow">Adapt this flow to the active brief</p>
         <h1 id="page-title">Turn a challenge brief into a useful next step</h1>
-        <p class="intro">This starter has one validated server endpoint, a deterministic no-key response, and an optional server-side Gemini adapter. Replace the generic demo with a brief-grounded domain flow.</p>
+        <p class="intro">
+          <span>The primary flow uses a validated server endpoint.</span>
+          <span>Production requires a server-side Gemini key; an explicitly enabled, clearly labeled no-key demo is for local development and tests only.</span>
+        </p>
       </section>
       <form id="answer-form" novalidate>
         <label for="question">What do you need help with?</label>
@@ -28,7 +31,7 @@
       <p id="error" class="error" role="alert" hidden></p>
       <section aria-labelledby="result-heading" class="result-card">
         <h2 id="result-heading">Result</h2>
-        <p id="result" role="status" aria-live="polite" aria-atomic="true">A deterministic demo response appears here.</p>
+        <p id="result" role="status" aria-live="polite" aria-atomic="true">Your result appears here.</p>
       </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
